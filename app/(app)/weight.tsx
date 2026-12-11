@@ -12,7 +12,7 @@ import {
   type UnitSystem,
 } from '@/lib/units'
 
-function useUnits(): UnitSystem {
+export function useUnits(): UnitSystem {
   const [unit, setUnit] = useState<UnitSystem>(DEFAULT_UNITS)
 
   useEffect(() => {
