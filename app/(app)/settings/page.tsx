@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { signOut } from '@/app/actions'
+import SpotifyRow from './spotify-row'
 import {
   ACCENT_PRESETS,
   ACCENT_STORAGE_KEY,
@@ -137,6 +138,8 @@ export default function SettingsPage() {
           Changes how weights are shown and entered. Your data stays stored in pounds either way.
         </p>
       </div>
+      <SpotifyRow />
+
       <form action={signOut} className="md:hidden">
         <button
           type="submit"

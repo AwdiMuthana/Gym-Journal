@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "dev:ip": "next dev -H 127.0.0.1",
     "test": "node scripts/test.mjs"
   },
   "dependencies": {

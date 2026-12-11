@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Header from '../header'
 import Tabs, { AppMain, HideOnFullscreen } from '../tabs'
+import SpotifyPlayer from './spotify-player'
 import TimezoneSync from './timezone-sync'
 
 export default async function AppLayout({
@@ -23,6 +24,9 @@ export default async function AppLayout({
       </HideOnFullscreen>
       <AppMain>{children}</AppMain>
       <Tabs />
+      <HideOnFullscreen>
+        <SpotifyPlayer />
+      </HideOnFullscreen>
       <TimezoneSync />
     </div>
   )
