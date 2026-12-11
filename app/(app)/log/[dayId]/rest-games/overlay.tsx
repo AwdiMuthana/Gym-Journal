@@ -77,11 +77,6 @@ export default function RestGameOverlay({
         <span className={`num text-[28px] leading-none font-black tracking-[-0.03em] ${ended ? 'text-accent' : ''}`}>
           {fmtClock(remainingSec)}
         </span>
-        {game && (
-          <button type="button" onClick={() => setGameId(null)} className="k ml-2 min-w-0 truncate text-neutral-500 hover:text-bg">
-            {game.name} · switch
-          </button>
-        )}
         <span className="flex-1" />
         <button type="button" onClick={onExtend} className="border-2 border-neutral-700 px-3 py-2 text-xs font-black tracking-wide uppercase">
           +30s
@@ -94,6 +89,17 @@ export default function RestGameOverlay({
       <div className="relative flex min-h-0 flex-1 flex-col">
         {game ? (
           <>
+            {/* Own row with a real button, so it never gets squeezed out on a narrow phone. */}
+            <div className="flex items-center justify-between gap-3 border-b border-neutral-800 px-[18px] py-2.5">
+              <span className="min-w-0 truncate text-base font-black tracking-[-0.01em] uppercase">{game.name}</span>
+              <button
+                type="button"
+                onClick={() => setGameId(null)}
+                className="btn-outline shrink-0 px-3 py-2 text-[11px] font-extrabold tracking-wide text-bg uppercase"
+              >
+                Switch game
+              </button>
+            </div>
             <div className="k flex justify-between px-[18px] pt-3 text-neutral-500">
               <span>
                 Score <span className="num text-bg">{score}</span>
