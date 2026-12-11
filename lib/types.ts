@@ -72,3 +72,23 @@ export type Plan = {
     logged_on: string
     weight_lb: number
   }
+
+  // Nutrition
+  export type NutritionEntry = {
+    id: string
+    eaten_on: string
+    label: string | null
+    calories: number
+    protein_g: number
+    created_at: string
+  }
+
+  export type NutritionGoal = {
+    id: string
+    effective_from: string
+    calories: number | null
+    protein_g: number | null
+    source: 'auto' | 'manual'
+  }
+
+  export type RecentMeal = { label: string; calories: number; protein_g: number }

@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
-import type { PlanWithDays, DayWithExercises, Profile, BodyWeight } from './types'
+import { cookies } from 'next/headers'
+import type { PlanWithDays, DayWithExercises, Profile, BodyWeight, NutritionEntry, NutritionGoal, RecentMeal } from './types'
+import { TZ_COOKIE, todayIn } from './dates'
 
 export async function getPlanWithDays(planId: string): Promise<PlanWithDays | null> {
   const supabase = await createClient()
@@ -398,3 +400,72 @@ export async function getBodyWeights(): Promise<BodyWeight[]> {
   if (error) throw error
   return (data ?? []).map((r) => ({ id: r.id, logged_on: r.logged_on, weight_lb: Number(r.weight_lb) }))
 }
+
+// Today for the signed-in user, from the tz cookie the client sets.
+export async function getToday(): Promise<string> {
+  const store = await cookies()
+  return todayIn(store.get(TZ_COOKIE)?.value)
+}
+
+function toEntry(r: Record<string, unknown>): NutritionEntry {
+  return {
+    id: r.id as string,
+    eaten_on: r.eaten_on as string,
+    label: (r.label as string | null) ?? null,
+    calories: Number(r.calories),
+    protein_g: Number(r.protein_g),
+    created_at: r.created_at as string,
+  }
+}
+
+export async function getNutritionEntries(from: string, to: string): Promise<NutritionEntry[]> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('nutrition_entries')
+    .select('id, eaten_on, label, calories, protein_g, created_at')
+    .gte('eaten_on', from)
+    .lte('eaten_on', to)
+    .order('created_at', { ascending: true })
+  if (error) throw error
+  return (data ?? []).map(toEntry)
+}
+
+// Last few distinct labelled meals, newest first, for one-tap re-adding.
+export async function getRecentMeals(limit = 8): Promise<RecentMeal[]> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('nutrition_entries')
+    .select('label, calories, protein_g')
+    .not('label', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(200)
+  if (error) throw error
+  const seen = new Set<string>()
+  const out: RecentMeal[] = []
+  for (const r of data ?? []) {
+    const label = (r.label as string).trim()
+    const key = label.toLowerCase()
+    if (!label || seen.has(key)) continue
+    seen.add(key)
+    out.push({ label, calories: Number(r.calories), protein_g: Number(r.protein_g) })
+    if (out.length >= limit) break
+  }
+  return out
+}
+
+export async function getNutritionGoals(): Promise<NutritionGoal[]> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('nutrition_goals')
+    .select('id, effective_from, calories, protein_g, source')
+    .order('effective_from', { ascending: true })
+  if (error) throw error
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    effective_from: r.effective_from,
+    calories: r.calories === null ? null : Number(r.calories),
+    protein_g: r.protein_g === null ? null : Number(r.protein_g),
+    source: r.source,
+  }))
+}
+

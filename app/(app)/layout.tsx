@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Header from '../header'
 import Tabs, { AppMain, HideOnFullscreen } from '../tabs'
+import TimezoneSync from './timezone-sync'
 
 export default async function AppLayout({
   children,
@@ -22,6 +23,7 @@ export default async function AppLayout({
       </HideOnFullscreen>
       <AppMain>{children}</AppMain>
       <Tabs />
+      <TimezoneSync />
     </div>
   )
 }
