@@ -126,6 +126,7 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
           <div key="cm" className="flex items-center gap-2">
             <input
               name="heightCm"
+              min={0}
               type="number"
               inputMode="decimal"
               placeholder="180"
@@ -139,6 +140,7 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
           <div key="ftin" className="flex items-center gap-2">
             <input
               name="heightFt"
+              min={0}
               type="number"
               inputMode="numeric"
               placeholder="5"
@@ -149,6 +151,7 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
             <span className="k text-neutral-500">ft</span>
             <input
               name="heightIn"
+              min={0}
               type="number"
               inputMode="numeric"
               placeholder="10"
@@ -182,6 +185,7 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
         <input
           key={unit}
           name="goalWeightDisplay"
+          min={0}
           type="number"
           inputMode="decimal"
           placeholder={unitLabel(unit)}
