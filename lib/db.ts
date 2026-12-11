@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import type { PlanWithDays, DayWithExercises } from './types'
+import type { PlanWithDays, DayWithExercises, Profile, BodyWeight } from './types'
 
 export async function getPlanWithDays(planId: string): Promise<PlanWithDays | null> {
   const supabase = await createClient()
@@ -370,4 +370,31 @@ export async function getMostRecentSessionId(): Promise<string | null> {
     .maybeSingle()
   if (error || !data) return null
   return data.id
+}
+// Numeric columns can come back as strings; coerce them.
+function num(v: unknown): number | null {
+  return v === null || v === undefined ? null : Number(v)
+}
+
+export async function getProfile(): Promise<Profile | null> {
+  const supabase = await createClient()
+  const { data, error } = await supabase.from('profiles').select('*').maybeSingle()
+  if (error) throw error
+  if (!data) return null
+  return {
+    ...data,
+    height_cm: num(data.height_cm),
+    goal_weight_lb: num(data.goal_weight_lb),
+    pace_pct: num(data.pace_pct),
+  } as Profile
+}
+
+export async function getBodyWeights(): Promise<BodyWeight[]> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('body_weights')
+    .select('id, logged_on, weight_lb')
+    .order('logged_on', { ascending: true })
+  if (error) throw error
+  return (data ?? []).map((r) => ({ id: r.id, logged_on: r.logged_on, weight_lb: Number(r.weight_lb) }))
 }
