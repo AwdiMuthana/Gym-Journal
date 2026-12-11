@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:ip": "next dev -H 127.0.0.1"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",
