@@ -7,6 +7,7 @@ const TABS = [
   { href: '/log', label: 'Log', short: 'Log' },
   { href: '/plan', label: 'Plan', short: 'Plan' },
   { href: '/history', label: 'History', short: 'Hist' },
+  { href: '/food', label: 'Food', short: 'Food' },
   { href: '/stats', label: 'Stats', short: 'Stats' },
 ]
 
@@ -25,13 +26,13 @@ export function HideOnFullscreen({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-// Mobile: pinned to the bottom, four equal cells split by 2px rules.
+// Mobile: pinned to the bottom, five equal cells split by 2px rules.
 export default function Tabs() {
   const pathname = usePathname()
   if (isFullscreenRoute(pathname)) return null
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t-2 border-neutral-700 bg-ink md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-2 border-neutral-700 bg-ink md:hidden">
       {TABS.map((tab, i) => {
         const active = isActive(pathname, tab.href)
         return (
@@ -39,7 +40,7 @@ export default function Tabs() {
             key={tab.href}
             href={tab.href}
             aria-current={active ? 'page' : undefined}
-            className={`flex min-h-[76px] items-start px-3 pt-[22px] pb-[max(30px,env(safe-area-inset-bottom))] text-[13px] font-extrabold uppercase tracking-[0.1em] ${
+            className={`flex min-h-[76px] min-w-0 items-start px-2.5 pt-[22px] pb-[max(30px,env(safe-area-inset-bottom))] text-[12px] font-extrabold uppercase tracking-[0.06em] ${
               i !== TABS.length - 1 ? 'border-r-2 border-neutral-700' : ''
             } ${active ? 'bg-bg text-ink' : 'text-neutral-500 hover:text-bg'}`}
           >

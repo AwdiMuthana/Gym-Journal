@@ -66,6 +66,14 @@ export default function SettingsPage() {
 
       <h2 className="text-3xl font-black uppercase tracking-tight">Settings</h2>
 
+      <Link
+        href="/profile"
+        className="btn-outline flex items-center justify-between px-4 py-3 text-xs font-extrabold tracking-[0.06em] text-bg uppercase"
+      >
+        <span>Profile · body stats &amp; goal</span>
+        <span aria-hidden="true">→</span>
+      </Link>
+
       <div className="space-y-3 border-2 border-neutral-700 p-4">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-neutral-500">Accent color</p>
         <div className="grid grid-cols-3 gap-2">

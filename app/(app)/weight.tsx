@@ -12,7 +12,7 @@ import {
   type UnitSystem,
 } from '@/lib/units'
 
-function useUnits(): UnitSystem {
+export function useUnits(): UnitSystem {
   const [unit, setUnit] = useState<UnitSystem>(DEFAULT_UNITS)
 
   useEffect(() => {
@@ -70,11 +70,13 @@ export function WeightInput({
   defaultValueLbs,
   placeholder,
   className,
+  id,
 }: {
   name: string
   defaultValueLbs: number | null
   placeholder?: string
   className?: string
+  id?: string
 }) {
   const unit = useUnits()
   const displayDefault = defaultValueLbs === null ? '' : formatWeight(defaultValueLbs, unit)
@@ -83,6 +85,7 @@ export function WeightInput({
     <>
       <input
         key={unit}
+        id={id}
         type="number"
         inputMode="decimal"
         name={`${name}Display`}

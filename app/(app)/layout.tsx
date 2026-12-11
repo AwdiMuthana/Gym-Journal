@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import Header from '../header'
 import Tabs, { AppMain, HideOnFullscreen } from '../tabs'
 import SpotifyPlayer from './spotify-player'
+import TimezoneSync from './timezone-sync'
 
 export default async function AppLayout({
   children,
@@ -26,6 +27,7 @@ export default async function AppLayout({
       <HideOnFullscreen>
         <SpotifyPlayer />
       </HideOnFullscreen>
+      <TimezoneSync />
     </div>
   )
 }

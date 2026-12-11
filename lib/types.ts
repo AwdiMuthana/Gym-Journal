@@ -46,3 +46,49 @@ export type Plan = {
   // Aggregated types used in the UI
   export type DayWithExercises = Day & { exercises: Exercise[] }
   export type PlanWithDays = Plan & { days: DayWithExercises[] }
+  // Profile
+  export type Sex = 'male' | 'female'
+  export type Goal = 'lose' | 'maintain' | 'gain'
+  export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'very' | 'extra'
+  export type Experience = 'beginner' | 'intermediate' | 'advanced'
+
+  export type Profile = {
+    user_id: string
+    display_name: string | null
+    sex: Sex | null
+    birth_year: number | null
+    height_cm: number | null
+    goal: Goal | null
+    goal_weight_lb: number | null
+    pace_pct: number | null
+    activity_level: ActivityLevel | null
+    experience: Experience | null
+    updated_at: string
+  }
+
+  // One weigh-in per user per day; weight stored in lb.
+  export type BodyWeight = {
+    id: string
+    logged_on: string
+    weight_lb: number
+  }
+
+  // Nutrition
+  export type NutritionEntry = {
+    id: string
+    eaten_on: string
+    label: string | null
+    calories: number
+    protein_g: number
+    created_at: string
+  }
+
+  export type NutritionGoal = {
+    id: string
+    effective_from: string
+    calories: number | null
+    protein_g: number | null
+    source: 'auto' | 'manual'
+  }
+
+  export type RecentMeal = { label: string; calories: number; protein_g: number }
