@@ -61,3 +61,21 @@ export function volumeToDisplayNumber(lbsVolume: number, unit: UnitSystem): numb
 export function formatVolume(lbsVolume: number, unit: UnitSystem): string {
   return volumeToDisplayNumber(lbsVolume, unit).toLocaleString()
 }
+
+const CM_PER_IN = 2.54
+
+export function cmToFtIn(cm: number): { ft: number; inches: number } {
+  const total = Math.round(cm / CM_PER_IN)
+  return { ft: Math.floor(total / 12), inches: total % 12 }
+}
+
+export function ftInToCm(ft: number, inches: number): number {
+  return Math.round((ft * 12 + inches) * CM_PER_IN * 10) / 10
+}
+
+export function formatHeight(cm: number | null, unit: UnitSystem): string {
+  if (cm === null) return '–'
+  if (unit === 'kg') return `${Math.round(cm)} cm`
+  const { ft, inches } = cmToFtIn(cm)
+  return `${ft}′${inches}″`
+}
