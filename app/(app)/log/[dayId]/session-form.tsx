@@ -19,6 +19,7 @@ import {
   type UnitSystem,
 } from '@/lib/units'
 import ExerciseNamePicker from '../../exercise-name-picker'
+import RestGameOverlay from './rest-games/overlay'
 
 const REST_SECONDS = 120
 const EXTEND_SECONDS = 30
@@ -169,6 +170,7 @@ export default function SessionForm({
   const [activeKey, setActiveKey] = useState<string | null>(() => exercisesWithLast[0]?.exercise.id ?? null)
   const [mode, setMode] = useState<'focus' | 'resting'>('focus')
   const [restUntil, setRestUntil] = useState<number | null>(null)
+  const [gameOpen, setGameOpen] = useState(false)
   const [now, setNow] = useState(() => Date.now())
 
   const [unit, setUnit] = useState<UnitSystem>('lbs')
@@ -430,6 +432,13 @@ export default function SessionForm({
     setNow(startedNow)
     setRestUntil(startedNow + REST_SECONDS * 1000)
     setMode('resting')
+    setGameOpen(false)
+  }
+
+  // +30s from whichever is later, the end of rest or now, so extending after
+  // the timer ran out still gives a full 30 seconds.
+  function extendRest() {
+    setRestUntil((prev) => Math.max(prev ?? 0, Date.now()) + EXTEND_SECONDS * 1000)
   }
 
   function endRest() {
@@ -746,10 +755,19 @@ export default function SessionForm({
               : ''}
           </p>
           <p className="py-4 text-7xl font-black tabular-nums tracking-tight">{fmtClock(remainingSec)}</p>
+          {remainingSec > 0 && (
+            <button
+              type="button"
+              onClick={() => setGameOpen(true)}
+              className="mx-auto -mt-2 block border-2 border-bg px-6 py-2.5 text-sm font-black uppercase tracking-wide"
+            >
+              Play ▸
+            </button>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setRestUntil((prev) => (prev ?? Date.now()) + EXTEND_SECONDS * 1000)}
+              onClick={extendRest}
               className="border-2 border-bg px-4 py-3 text-sm font-black uppercase tracking-wide"
             >
               +30 sec
@@ -758,6 +776,9 @@ export default function SessionForm({
               {remainingSec > 0 ? 'Skip rest →' : 'Continue →'}
             </button>
           </div>
+          {gameOpen && (
+            <RestGameOverlay restUntil={restUntil} now={now} onExtend={extendRest} onClose={() => setGameOpen(false)} />
+          )}
         </div>
       ) : activeSlot ? (
         <div className="space-y-4 border-2 border-neutral-700 p-4">
