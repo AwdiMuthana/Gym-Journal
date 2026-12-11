@@ -4,6 +4,7 @@ import { getTraining, weeklyBoard } from '@/lib/board'
 import { RecordsList, ScreenTitle, StreakBlock, WeekBars } from '../board-ui'
 import ProgressChart from './progress-chart'
 import ExercisePicker from './exercise-picker'
+import NutritionSection from './nutrition-section'
 
 export default async function StatsPage({
   searchParams,
@@ -23,6 +24,7 @@ export default async function StatsPage({
         <Link href="/log" className="btn-primary mt-4 block px-[18px] py-[22px] text-left text-[17px] font-black tracking-[0.02em] uppercase">
           Go to Log →
         </Link>
+        <NutritionSection />
       </div>
     )
   }
@@ -69,6 +71,8 @@ export default async function StatsPage({
           <ProgressChart data={progress} />
         </section>
       )}
+
+      <NutritionSection />
     </div>
   )
 }
